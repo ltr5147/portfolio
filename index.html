@@ -1,16 +1,91 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Logan Runyan — Software portfolio</title>
-<style>*{box-sizing:border-box}body{margin:auto;width:min(92%,970px);background:#fbfaf4;color:#172d32;font:17px/1.55 system-ui}nav,footer{display:flex;gap:20px;flex-wrap:wrap;padding:25px 0;border-bottom:1px solid #abbab2}nav b{margin-right:auto}a{color:#096454;text-underline-offset:4px;font-weight:600}h1{font:normal clamp(54px,9vw,98px)/1 Georgia;letter-spacing:-.055em;margin:42px 0 20px}p{max-width:710px}h2{font:normal 34px/1.15 Georgia;margin:14px 0}section{padding:30px 0;border-top:1px solid #abbab2}article{background:#143e38;color:white;padding:clamp(18px,4vw,40px);border-radius:16px;margin:32px 0}small{font: bold 13px monospace;letter-spacing:.1em}input{width:100%;padding:12px;font:18px monospace;border:1px solid #839990;border-radius:6px;margin:8px 0 16px}output{display:block;overflow-wrap:anywhere;white-space:pre-wrap;font:22px/1.8 monospace}mark{background:#d3fb84;padding:3px;color:#163328}article a{color:#d3fb84}summary{cursor:pointer;font-weight:bold;margin:15px 0}button{padding:9px 16px;font:inherit;background:#d3fb84;border:none;border-radius:6px;cursor:pointer}footer{margin-bottom:40px}</style>
-<nav><b>LR / Pittsburgh, PA</b><a href="#work">Projects</a><a href="resume.pdf">Resume PDF <span style="font-size:.85em;font-weight:400">(a work in progress)</span></a><a href="mailto:logantrunyan@gmail.com">Email</a></nav>
+<style>*{box-sizing:border-box}body{margin:auto;width:min(92%,970px);background:#fbfaf4;color:#172d32;font:17px/1.55 system-ui}nav,footer{display:flex;gap:20px;flex-wrap:wrap;padding:25px 0;border-bottom:1px solid #abbab2}nav b{margin-right:auto}a{color:#096454;text-underline-offset:4px;font-weight:600}h1{font:normal clamp(54px,9vw,98px)/1 Georgia;letter-spacing:-.055em;margin:42px 0 20px}p{max-width:710px}h2{font:normal 34px/1.15 Georgia;margin:14px 0}section{padding:30px 0;border-top:1px solid #abbab2}article{background:#143e38;color:white;padding:clamp(18px,4vw,40px);border-radius:16px;margin:32px 0}small{font: bold 13px monospace;letter-spacing:.1em}input{width:100%;padding:12px;font:18px monospace;border:1px solid #839990;border-radius:6px;margin:8px 0 16px}output{display:block;overflow-wrap:anywhere;white-space:pre-wrap;font:22px/1.8 monospace}mark{background:#d3fb84;padding:3px;color:#163328}article a{color:#d3fb84}summary{cursor:pointer;font-weight:bold;margin:15px 0}button{padding:9px 16px;font:inherit;background:#d3fb84;border:none;border-radius:6px;cursor:pointer}footer{margin-bottom:40px}
+:focus-visible{outline:3px solid #d67b43;outline-offset:4px}
+#work{background:#113c34;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+#work small{color:#d3fb84;line-height:1.6}
+#work h2{font-size:clamp(36px,4.7vw,50px);letter-spacing:-.04em}
+#work p{font-size:16px}
+#work .links{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:15px;margin-top:18px}
+#work details{font-size:15px}
+#work summary{font-size:15px}
+.demo{background:#f9f7ee;color:#163128;border-radius:11px;overflow:hidden;min-width:0}
+.demo svg{display:block;width:100%;height:auto}
+.demo-body{padding:18px 22px 22px}
+.switch{display:flex;gap:6px;background:#e9ecdf;border-radius:8px;padding:4px;margin:10px 0 15px}
+.switch button{flex:1;background:transparent;color:#173d32;font-size:15px;font-weight:650;padding:7px}
+.switch button[aria-pressed=true]{color:white;background:#175047}
+#work .demo small{color:#466153;font:700 11px monospace}
+.demo h3{font:normal 26px/1.1 Georgia;margin:4px 0 14px;letter-spacing:-.03em}
+#work .note{font:italic 17px/1.4 Georgia;margin:6px 0 0;min-height:48px}
+.demo dl{display:flex;gap:14px;justify-content:space-between;margin:0 0 12px;padding-bottom:14px;border-bottom:1px solid #c8d3c2}
+.demo dt{font-size:12px;color:#45605a}
+.demo dd{margin:0;font-size:16px;font-weight:bold}
+#substring{margin-top:0}
+#skills dl{display:grid;grid-template-columns:190px auto;gap:9px}
+#skills dt{font-weight:bold}#skills dd{margin:0}
+@media(max-width:790px){#work{grid-template-columns:1fr;gap:14px}.demo-body{padding:16px}.demo{max-width:500px;width:100%;justify-self:center}#skills dl{display:block}#skills dd{margin-bottom:12px}nav{gap:10px 16px;font-size:15px}nav b{flex-basis:100%}.demo dd{font-size:14px}#substring h2{font-size:30px}}
+</style>
+<nav><b>LR / Pittsburgh, PA</b><a href="#work">Projects</a><a href="resume.pdf">Resume PDF</a><a href="mailto:logantrunyan@gmail.com">Email</a></nav>
 <h1>Logan Runyan</h1><p>I’m a computer science senior at Carlow University, minoring in game development and web design. I like building interactive tools that make it easy to see what a program is doing.</p>
-<article id="work"><small>01 / FEATURED PROJECT · PYTHON</small><h2>Longest substring without repeating characters</h2><p>Type anything to see the longest uninterrupted stretch of unique characters. When two stretches tie, the first one wins.</p><label for="str">Try a string</label><input id="str" value="pwwkew" maxlength=100 autocomplete=off><output id="result"></output><p id="score" aria-live=polite></p><a href="https://leetcode.com/playground/ZmeXvWJx">Python code and tests on LeetCode ↗</a>
+<article id="work">
+<div>
+<small>01 / FEATURED PROJECT</small>
+<h2>Game Backlog API</h2>
+<p>Ever load an old Skyrim save and wonder why you’re halfway up a mountain? I built a tracker where players can leave themselves a note, rate a game and log their hours.</p>
+<p>Switch between the two sample players to see how the same game fits into two different backlogs.</p>
+<small>NODE.JS · EXPRESS · SQLITE · SEQUELIZE</small>
+<div class="links"><a href="https://logan-game-backlog-api.onrender.com/api/games">Live catalog ↗</a><a href="https://github.com/ltr5147/game-backlog-api">GitHub ↗</a><a href="https://github.com/ltr5147/game-backlog-api#try-it-in-postman">Postman guide ↗</a></div>
+<details><summary>How I kept each player’s notes private</summary>
+<p>I used one table for players, one for games and one for the entries that connect them. Two people can save Skyrim without duplicating the game in the catalog. Each gets a separate place to record progress.</p>
+<p>I wanted admins to be able to fix a game title without being able to read private notes. The API checks the signed login token and looks up each entry using both the entry ID and the current player’s ID. I tested that rule with two accounts and an admin.</p>
+<p>My game development classes got me thinking about what a player needs when they come back to a save. My web design work helped me turn that idea into this interactive preview. It uses sample data, so you can try it without an account. The live catalog opens the actual JSON response on Render.</p>
+</details>
+</div>
+<div class="demo">
+<svg viewBox="0 0 420 125" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#87b8a7"/><stop offset="1" stop-color="#e4edb6"/></linearGradient>
+<path id="pine" d="M0 0l-6 15h3l-7 13h5l-8 13h11v6h4v-6h11L5 28h5L3 15h3Z"/></defs>
+<path fill="url(#sky)" d="M0 0H420V125H0Z"/><circle cx="296" cy="45" r="28" fill="#fff5c9"/>
+<path fill="#67958a" d="M0 80L55 37L104 70L142 28L205 77L234 47L284 78L361 23L420 57V125H0Z"/>
+<path fill="#326e63" d="M0 93L61 65L99 87L181 14L232 69L251 60L308 99L385 47L420 73V125H0Z"/>
+<path fill="#f5f5d9" d="M131 59L181 14L221 57L184 35L188 47L170 34L158 51L158 43Z"/>
+<path fill="#24564d" d="M0 58Q70 70 152 99T290 101L420 56V125H0Z"/>
+<g fill="#123c34"><path d="M0 84L146 114L204 125L307 106L420 77V125H0Z"/>
+<use href="#pine" transform="translate(8 26) scale(2)"/><use href="#pine" transform="translate(42 45) scale(1.6)"/><use href="#pine" transform="translate(75 71)"/><use href="#pine" transform="translate(98 66) scale(1.25)"/><use href="#pine" transform="translate(124 90) scale(.65)"/><use href="#pine" transform="translate(300 81) scale(.8)"/><use href="#pine" transform="translate(325 67)"/><use href="#pine" transform="translate(355 44) scale(1.5)"/><use href="#pine" transform="translate(377 66) scale(.9)"/><use href="#pine" transform="translate(401 26) scale(2)"/></g></svg>
+<div class="demo-body">
+<small>INTERACTIVE PREVIEW / SAMPLE PLAYERS</small>
+<div class="switch" role="group" aria-label="Sample player"><button type="button" aria-pressed="true">Logan</button><button type="button" aria-pressed="false">Alex</button></div>
+<h3>The Elder Scrolls V: Skyrim</h3>
+<div aria-live="polite" aria-atomic="true">
+<dl><div><dt>Status</dt><dd id="state">Playing</dd></div><div><dt>Time played</dt><dd id="hours">42 hours</dd></div><div><dt>Rating</dt><dd id="rating">9 / 10</dd></div></dl>
+<small id="owner">LOGAN’S NOTE</small><p id="note" class="note">Head back to Whiterun and sell the gear I picked up.</p>
+</div></div></div></article>
+<article id="substring"><small>02 / PYTHON · SLIDING WINDOW</small><h2>Longest substring without repeating characters</h2><p>Type anything to see the longest uninterrupted stretch of unique characters. When two stretches tie, the first one wins.</p><label for="str">Try a string</label><input id="str" value="pwwkew" maxlength=100 autocomplete=off><output id="result"></output><p id="score" aria-live=polite></p><a href="https://leetcode.com/playground/ZmeXvWJx">Python code and tests on LeetCode ↗</a> · <a href="https://github.com/ltr5147/portfolio/blob/main/index.html">Demo on GitHub ↗</a>
 <details><summary>Project notes and design decisions</summary><p>I built the Python solution using a dictionary and a sliding window, then recreated it in JavaScript for this interactive demo. The dictionary stores the last index of each character so I can skip past a repeat in one step. That gives the algorithm linear average runtime.</p><p>The tricky case was “abba.” By the time the last a appears, the first one is outside the window. Keeping the starting position from moving backward prevents the code from counting “bba.” I tested 11 cases, including empty strings and invalid input.</p><p>Game development and web design both influence how I present my code. Highlighting the active characters makes the result visible, much like showing which recent controller inputs count toward a combo.</p></details></article>
-<section><small>02 / PYTHON · GRAPH</small><h2>Social network graph</h2><p>I used a dictionary and adjacency lists to model friendships. Each connection has to work in both directions, even when someone tries to add the same friend twice.</p><button id="friend">Connect Alex and Morgan</button><p id="friends">Alex: Jordan<br>Jordan: Alex<br>Morgan: No friends yet</p><a href="https://github.com/ltr5147/social-network-graph">GitHub repository ↗</a></section>
-<section><small>03 / PYTHON · BINARY TREE · MIN-HEAP</small><h2>Hospital management system</h2><p>I built recursive traversals for a doctor reporting tree and a priority queue for simulated intake. After removing the most urgent patient, the heap has to restore its ordering. Try serving the queue below. Lower numbers go first.</p><p id="patients">Jordan (3), Taylor (1), Avery (5)</p><button id="serve">Serve next patient</button><p><a href="https://github.com/ltr5147/hospital-management-system">GitHub repository ↗</a></p></section>
-<section><h2>Technical skills</h2><p><b>Languages:</b> Python, Java, C++, JavaScript, SQL, HTML, CSS<br><b>Backend and tools:</b> Node.js, Express, Git, GitHub, Postman<br><b>Game and interface design:</b> Unity, Figma, Java Swing</p></section>
+<section><small>03 / PYTHON · GRAPH</small><h2>Social network graph</h2><p>I used a dictionary and adjacency lists to model friendships. Each connection has to work in both directions, even when someone tries to add the same friend twice.</p><button id="friend">Connect Alex and Morgan</button><p id="friends">Alex: Jordan<br>Jordan: Alex<br>Morgan: No friends yet</p><a href="https://github.com/ltr5147/social-network-graph">GitHub repository ↗</a></section>
+<section><small>04 / PYTHON · BINARY TREE · MIN-HEAP</small><h2>Hospital management system</h2><p>I built recursive traversals for a doctor reporting tree and a priority queue for simulated intake. After removing the most urgent patient, the heap has to restore its ordering. Try serving the queue below. Lower numbers go first.</p><p id="patients">Jordan (3), Taylor (1), Avery (5)</p><button id="serve">Serve next patient</button><p><a href="https://github.com/ltr5147/hospital-management-system">GitHub repository ↗</a></p></section>
+<section id="skills"><h2>Technical skills</h2><dl>
+<dt>Languages</dt><dd>JavaScript, Python, Java, C++, SQL, HTML, CSS</dd>
+<dt>Backend</dt><dd>Node.js, Express, SQLite, Sequelize</dd>
+<dt>Testing and tools</dt><dd>Jest, Supertest, Postman, Git, GitHub, Render</dd>
+<dt>Games and design</dt><dd>Unity, Flowlab, Twine, Figma, WordPress, Java Swing</dd>
+</dl></section>
 <footer><a href="https://github.com/ltr5147">GitHub</a><a href="https://www.linkedin.com/in/logan-runyan-78aab131b">LinkedIn</a><a href="mailto:logantrunyan@gmail.com">logantrunyan@gmail.com</a></footer>
 <script>
 const el=id=>document.getElementById(id);
 function run(){let a=Array.from(el('str').value),seen=new Map(),l=0,start=0,best=0;a.forEach((c,i)=>{if(seen.has(c))l=Math.max(l,seen.get(c)+1);seen.set(c,i);if(i-l+1>best){best=i-l+1;start=l}});let m=document.createElement('mark');m.textContent=a.slice(start,start+best).join('');el('result').replaceChildren(a.slice(0,start).join(''),...(best?[m]:[]),a.slice(start+best).join(''));el('score').textContent='Longest length: '+best}el('str').oninput=run;run();
 let linked=false;el('friend').onclick=()=>{linked=!linked;el('friends').innerHTML=linked?'Alex: Jordan, Morgan<br>Jordan: Alex<br>Morgan: Alex':'Alex: Jordan<br>Jordan: Alex<br>Morgan: No friends yet';el('friend').textContent=linked?'Reset friendships':'Connect Alex and Morgan'};
 let q=['Taylor (1)','Jordan (3)','Avery (5)'];el('serve').onclick=()=>{if(q.length){let p=q.shift();el('patients').textContent='Served: '+p+'. Waiting: '+(q.join(', ')||'none');if(!q.length)el('serve').textContent='Reset queue'}else{q=['Taylor (1)','Jordan (3)','Avery (5)'];el('patients').textContent='Jordan (3), Taylor (1), Avery (5)';el('serve').textContent='Serve next patient'}}
+
+const profiles = [
+  ['Playing', '42 hours', '9 / 10', 'LOGAN’S NOTE', 'Head back to Whiterun and sell the gear I picked up.'],
+  ['Finished', '86 hours', '10 / 10', 'ALEX’S NOTE', 'Finished the main story. Try a mage next time.']
+];
+const buttons = document.querySelectorAll('.switch button');
+buttons.forEach((button, index) => button.addEventListener('click', () => {
+  buttons.forEach((other, i) => other.setAttribute('aria-pressed', String(index === i)));
+  ['state', 'hours', 'rating', 'owner', 'note'].forEach((key,i) => {
+    document.getElementById(key).textContent = profiles[index][i];
+  });
+}));
 </script></html>
